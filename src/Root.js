@@ -14,6 +14,10 @@ import Glass from './designs/Glass';
 import Minimal from './designs/Minimal';
 import Neumorphic from './designs/Neumorphic';
 import Material from './designs/Material';
+import Liquid from './designs/Liquid';
+import Retro from './designs/Retro';
+import Y2K from './designs/Y2K';
+import Paper from './designs/Paper';
 
 // To add a design: create a file in src/designs and register it here.
 // Designs that are not built yet fall back to Classic with their own colors.
@@ -23,6 +27,10 @@ const DESIGNS = {
   minimalism: Minimal,
   neumorphism: Neumorphic,
   material: Material,
+  liquid: Liquid,
+  retro: Retro,
+  y2k: Y2K,
+  paper: Paper,
 };
 
 function Main() {
