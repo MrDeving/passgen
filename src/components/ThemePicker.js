@@ -75,7 +75,7 @@ export default function ThemePicker({ visible, theme, current, onSelect, onClose
         />
         <BrutalCard theme={theme} color={theme.sheet} style={styles.sheet}>
           <View style={styles.header}>
-            <Text style={[theme.t, { color: theme.text, fontSize: 22 }]}>Theme</Text>
+            <Text style={[theme.t, { color: theme.text, fontSize: 22 }]}>Design</Text>
             <BrutalButton
               theme={theme}
               color={theme.card}
