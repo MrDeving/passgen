@@ -231,9 +231,9 @@ function Main() {
             step={1}
             value={length}
             onValueChange={(v) => setLength(Math.round(v))}
-            minimumTrackTintColor={theme.pink}
+            minimumTrackTintColor={theme.track ?? theme.pink}
             maximumTrackTintColor={theme.muted}
-            thumbTintColor={theme.ink}
+            thumbTintColor={theme.thumb ?? theme.ink}
             accessibilityLabel="Password length"
           />
           <View style={styles.rowBetween}>

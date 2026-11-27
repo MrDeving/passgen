@@ -272,7 +272,72 @@ export const paper = {
   preview: ['#F1EADB', '#F7D878', '#9CC6D8', '#6B5D50'],
 };
 
-export const THEME_LIST = [neobrutalism, glassmorphism, minimalism, liquidGlass, retro, y2k, paper];
+export const material = {
+  id: 'material',
+  name: 'Material Design',
+  blurb: 'Material 3, tonal surfaces and ripples',
+  statusBar: 'dark',
+  bg: '#FEF7FF',
+  card: '#F3EDF7',
+  sheet: '#ECE6F0',
+  ink: '#79747E',
+  line: 'transparent',
+  text: '#1D1B20',
+  muted: '#49454F',
+  digit: '#6750A4',
+  symbol: '#B3261E',
+  yellow: '#D0BCFF',
+  pink: '#EFB8C8',
+  blue: '#A8C7FA',
+  green: '#A6E3B4',
+  red: '#F2B8B5',
+  orange: '#FFCC80',
+  border: 1,
+  radius: 20,
+  btnRadius: 16,
+  checkRadius: 4,
+  shadow: 'soft',
+  soft: { color: '#000000', opacity: 0.14, radius: 4, y: 1, elevation: 1 },
+  ripple: 'rgba(103,80,164,0.25)',
+  thumb: '#6750A4',
+  track: '#6750A4',
+  t: { fontWeight: '600' },
+  preview: ['#FEF7FF', '#D0BCFF', '#6750A4', '#79747E'],
+};
+
+export const neumorphism = {
+  id: 'neumorphism',
+  name: 'Neumorphism',
+  blurb: 'Soft plastic pushed out of the surface',
+  statusBar: 'dark',
+  bg: '#E0E5EC',
+  card: '#E0E5EC',
+  sheet: '#E0E5EC',
+  ink: 'rgba(61,68,104,0.3)',
+  line: 'transparent',
+  text: '#3D4468',
+  muted: '#7B8299',
+  digit: '#3B5BDB',
+  symbol: '#C2255C',
+  yellow: '#F6DC8C',
+  pink: '#F4B6C8',
+  blue: '#A9C4F5',
+  green: '#A8DDB5',
+  red: '#F2A0A0',
+  orange: '#F6C490',
+  border: 1,
+  radius: 26,
+  btnRadius: 18,
+  checkRadius: 8,
+  shadow: 'neu',
+  neu: { light: '#FFFFFF', dark: '#A3B1C6', dist: 8, blur: 16 },
+  thumb: '#5B6896',
+  track: '#8D9BD0',
+  t: { fontWeight: '700' },
+  preview: ['#E0E5EC', '#FFFFFF', '#A3B1C6', '#7B8299'],
+};
+
+export const THEME_LIST = [neobrutalism, glassmorphism, minimalism, liquidGlass, retro, y2k, paper, material, neumorphism];
 export const THEMES = Object.fromEntries(THEME_LIST.map((t) => [t.id, t]));
 export const DEFAULT_THEME = 'neobrutalism';
 

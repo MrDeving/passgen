@@ -29,6 +29,7 @@ function ThemeRow({ theme, item, on, onPress }) {
     <BrutalButton
       theme={theme}
       color={on ? theme.yellow : theme.card}
+      sunken={on}
       onPress={onPress}
       label={`${item.name} theme`}
       role="radio"

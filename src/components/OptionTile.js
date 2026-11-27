@@ -19,6 +19,7 @@ export default function OptionTile({
       theme={theme}
       onPress={onPress}
       color={on ? color : theme.card}
+      sunken={on}
       style={style}
       label={title}
       role="checkbox"

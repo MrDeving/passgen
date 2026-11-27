@@ -3,6 +3,15 @@ import { Platform, Pressable, View } from 'react-native';
 
 const WEB = Platform.OS === 'web';
 
+// Neumorphism: a dark and a light shadow on the same surface, raised or sunken.
+function neuShadow(theme, sunken, big) {
+  const n = theme.neu;
+  const d = big ? n.dist : Math.round(n.dist * 0.65);
+  const b = big ? n.blur : Math.round(n.blur * 0.65);
+  const inset = sunken ? 'inset ' : '';
+  return `${inset}${d}px ${d}px ${b}px ${n.dark}, ${inset}-${d}px -${d}px ${b}px ${n.light}`;
+}
+
 // Fill, border and (optionally) shadow of a box, read from the active theme.
 function boxLook(theme, fill, radius, withShadow = true) {
   const look = {
@@ -19,6 +28,9 @@ function boxLook(theme, fill, radius, withShadow = true) {
     look.shadowRadius = s.radius;
     look.shadowOffset = { width: 0, height: s.y };
     look.elevation = s.elevation;
+  }
+  if (withShadow && theme.shadow === 'neu') {
+    look.boxShadow = neuShadow(theme, false, true);
   }
   if (theme.blur && WEB) {
     look.backdropFilter = `blur(${theme.blur}px)`;
@@ -85,11 +97,13 @@ export function BrutalButton({
   innerStyle,
   label,
   role = 'button',
+  sunken = false,
   state,
   children,
 }) {
   const [down, setDown] = useState(false);
   const hard = theme.shadow === 'hard';
+  const neu = theme.shadow === 'neu';
   const o = hard ? theme.btnOffset : 0;
   const radius = theme.btnRadius;
   const press = hard
@@ -114,6 +128,7 @@ export function BrutalButton({
         onPress={onPress}
         onPressIn={() => setDown(true)}
         onPressOut={() => setDown(false)}
+        android_ripple={theme.ripple ? { color: theme.ripple } : undefined}
         accessibilityRole={role}
         accessibilityLabel={label}
         accessibilityState={state}
@@ -121,6 +136,16 @@ export function BrutalButton({
           boxLook(theme, color ?? theme.card, radius, false),
           press,
           { overflow: 'hidden' },
+          neu
+            ? {
+                overflow: 'visible',
+                opacity: 1,
+                transform: [{ scale: 1 }],
+                boxShadow: neuShadow(theme, down || sunken, false),
+              }
+            : theme.ripple
+            ? { opacity: WEB && down ? 0.85 : 1, transform: [{ scale: 1 }] }
+            : null,
           innerStyle,
         ]}
       >
